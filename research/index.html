@@ -19,6 +19,16 @@
 
   gtag('config', 'UA-139923660-1');
 </script>
+<style>
+  /* Abstract dropdowns on the research page */
+  a.abs-toggle, a.abs-toggle:visited { color: blue !important; cursor: pointer; border-bottom: none; }
+  a.abs-toggle .arrow { display: inline-block; font-size: 0.75em; transition: transform 0.2s; }
+  a.abs-toggle[aria-expanded="true"] .arrow { transform: rotate(180deg); }
+  .abstract { display: block; margin: 0.5em 0 0.6em 1.5em; padding: 0.6em 0.9em;
+              border-left: 3px solid #ccc; background: #f7f7f7;
+              font-size: 0.92em; line-height: 1.5; text-align: justify; }
+  .abstract[hidden] { display: none; }
+</style>
   </head>
   <body>
     <header class="main">
@@ -43,7 +53,10 @@
 	D. Bradford &amp; <b>F. Lozano-Rojas</b><br />
 	<em>American Economic Journal: Economic Policy</em>, Conditional Acceptance <br />
 	<a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4491022" style="color:blue">[Draft]</a>
-	<a href="Podcast_about_the_Florida_Spike_paper.mp3" style="color:blue">[AI-Gen. Podcast]</a><br /><audio controls src="Podcast_about_the_Florida_Spike_paper.mp3"></audio></p>
+	<a href="Podcast_about_the_Florida_Spike_paper.mp3" style="color:blue">[AI-Gen. Podcast]</a>
+	<a href="#abs-opioid-diversion" class="abs-toggle" style="color:blue" aria-expanded="false" aria-controls="abs-opioid-diversion">[Abstract <span class="arrow">&#9662;</span>]</a><br />
+	<span class="abstract" id="abs-opioid-diversion" hidden>Over a two-week period in December 2007, a massive spike of prescription opioids &mdash; with an average 313% increase over baseline representing more than 147 million excess opioid doses &mdash; surged into retail pharmacies in 78 counties in five Southeastern U.S. states. The pattern of facts available is consistent with the hypothesis that Colombian drug cartels, facing restrictions on their ability to launder money at the end of 2007 and difficulty supplying eastern US heroin markets, used their excess cash to acquire prescription opioid products, which were diverted to the illicit drug market in the eastern US. This would have changed the proportion of prescription opioids (with precisely calibrated potency) relative to drugs like heroin (possessing uncertain potency) in the illicit market. We estimate novel difference-in-differences models of substance-specific opioid mortality and find that in the three years following the shock, non-natural and synthetic opioid deaths fell and natural and semi-synthetic opioid deaths rose in the eastern (Colombian cartel-controlled) US counties relative to western (Mexican cartel-controlled) counties. Further, we estimate that total opioid mortality fell relative to the counterfactual.</span>
+	<audio controls src="Podcast_about_the_Florida_Spike_paper.mp3"></audio></p>
 	  
 <p><b><u>The Effect of Medical Cannabis Laws on Use of Pain Medications Among Commercially Insured Patients</u></b><br />
 	<b>F. Lozano-Rojas</b>, A. Abraham, S. Gupta &amp;  D. Bradford<br />
@@ -221,5 +234,17 @@ Ross, J. and <b>Lozano-Rojas, F.A.</b><br />
 	  
 
 
+<script>
+  // Toggle any [Abstract] link with class "abs-toggle"
+  document.querySelectorAll('a.abs-toggle').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      var box = document.getElementById(link.getAttribute('aria-controls'));
+      var open = box.hasAttribute('hidden');
+      if (open) { box.removeAttribute('hidden'); } else { box.setAttribute('hidden', ''); }
+      link.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+</script>
   </body>
 </html>
